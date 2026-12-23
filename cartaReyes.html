@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carta a los Reyes Magos · 2026 / 2027</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cinzel, Great Vibes, Playfair Display y Quicksand -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cinzel: ['Cinzel', 'serif'],
+                        script: ['"Great Vibes"', 'cursive'],
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['Quicksand', 'sans-serif'],
+                    },
+                    colors: {
+                        night: {
+                            950: '#040814',
+                            900: '#070f24',
+                            800: '#0d1b3e',
+                        },
+                        gold: {
+                            200: '#f5e1a4',
+                            300: '#ebd07e',
+                            400: '#dfb649',
+                            500: '#c9972c',
+                            600: '#9f7318',
+                        },
+                        parchment: {
+                            50: '#fdfaf1',
+                            100: '#f9f1de',
+                            200: '#f1e1bc',
+                            300: '#e4cca0',
+                        },
+                        wax: {
+                            600: '#9e1c24',
+                            700: '#7f141b',
+                            800: '#600d13',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Fondo estrellado nocturno */
+        body {
+            background: radial-gradient(ellipse at top, #10234d 0%, #070f24 55%, #030611 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #fdfaf1;
+        }
+
+        /* Textura elegante de pergamino antiguo */
+        .parchment-card {
+            background-color: #f9f1de;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(255, 252, 240, 0.8) 0%, transparent 45%),
+                radial-gradient(circle at 85% 85%, rgba(210, 178, 120, 0.28) 0%, transparent 50%),
+                linear-gradient(135deg, rgba(255,255,255,0.4) 0%, rgba(232,211,167,0.35) 100%),
+                repeating-linear-gradient(0deg, transparent, transparent 28px, rgba(166, 130, 62, 0.04) 29px);
+            box-shadow: 
+                0 25px 60px -15px rgba(0, 0, 0, 0.75),
+                0 0 0 1px rgba(201, 151, 44, 0.45),
+                inset 0 0 60px rgba(166, 124, 52, 0.16);
+            position: relative;
+        }
+
+        /* Marco interior dorado sutil */
+        .parchment-inner-border {
+            border: 1.5px solid rgba(201, 151, 44, 0.45);
+            box-shadow: inset 0 0 0 4px #f9f1de, inset 0 0 0 5px rgba(201, 151, 44, 0.25);
+        }
+
+        /* Inputs estilizados como líneas de tinta sobre pergamino */
+        .ink-input {
+            background: transparent;
+            border: none;
+            border-bottom: 1.5px dashed rgba(159, 115, 24, 0.55);
+            color: #3d2817;
+            transition: all 0.3s ease;
+            border-radius: 0;
+        }
+        .ink-input:focus {
+            outline: none;
+            border-bottom-color: #9f7318;
+            border-bottom-style: solid;
+            background: rgba(223, 182, 73, 0.08);
+        }
+        .ink-input::placeholder {
+            color: rgba(92, 64, 40, 0.45);
+            font-style: italic;
+        }
+
+        /* Sello de lacre realista */
+        .wax-seal {
+            background: radial-gradient(circle at 32% 30%, #c83039 0%, #9e1c24 48%, #600d13 100%);
+            box-shadow: 
+                0 8px 20px rgba(0, 0, 0, 0.4),
+                inset 0 3px 6px rgba(255, 190, 190, 0.35),
+                inset 0 -4px 8px rgba(45, 0, 0, 0.6);
+            border: 2px solid #7f141b;
+            position: relative;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .wax-seal::before {
+            content: '';
+            position: absolute;
+            inset: 5px;
+            border-radius: 9999px;
+            border: 1.5px dashed rgba(245, 225, 164, 0.5);
+        }
+        .wax-seal:hover {
+            transform: scale(1.06) rotate(-3deg);
+            box-shadow: 0 10px 25px rgba(158, 28, 36, 0.55), inset 0 3px 6px rgba(255, 190, 190, 0.4);
+        }
+
+        /* Botón dorado mágico */
+        .btn-gold {
+            background: linear-gradient(135deg, #f5e1a4 0%, #dfb649 45%, #b5831d 100%);
+            color: #2b1d07;
+            box-shadow: 0 6px 20px rgba(223, 182, 73, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.7);
+            transition: all 0.3s ease;
+        }
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 28px rgba(223, 182, 73, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+            filter: brightness(1.05);
+        }
+        .btn-gold:active {
+            transform: translateY(0);
+        }
+
+        /* Animación de entrada y brillo suave */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        .animate-float {
+            animation: floatSlow 5s ease-in-out infinite;
+        }
+
+        @keyframes pulseGold {
+            0%, 100% { box-shadow: 0 0 15px rgba(223, 182, 73, 0.3); }
+            50% { box-shadow: 0 0 35px rgba(223, 182, 73, 0.75); }
+        }
+        .sending-glow {
+            animation: pulseGold 1.2s ease-in-out infinite;
+        }
+
+        /* Animación del sello al confirmar envío */
+        @keyframes stampDown {
+            0% { transform: scale(2.8) rotate(-25deg); opacity: 0; }
+            65% { transform: scale(0.92) rotate(4deg); opacity: 1; }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+        .animate-stamp {
+            animation: stampDown 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Canvas de estrellas y nieve */
+        #skyCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Opciones de comportamiento */
+        .behavior-btn.active {
+            background: linear-gradient(135deg, #9e1c24 0%, #7f141b 100%);
+            color: #fdfaf1;
+            border-color: #7f141b;
+            box-shadow: 0 4px 12px rgba(127, 20, 27, 0.3);
+        }
+
+        /* Selector de Reyes */
+        .king-pill.active {
+            background: linear-gradient(135deg, #0d1b3e 0%, #1b3266 100%);
+            color: #f5e1a4;
+            border-color: #c9972c;
+            box-shadow: 0 4px 14px rgba(13, 27, 62, 0.35);
+        }
+
+        /* Estilos de impresión limpios (@media print) */
+        @media print {
+            body {
+                background: #ffffff !important;
+                color: #2b1d07 !important;
+                padding: 0 !important;
+            }
+            #skyCanvas,
+            .no-print {
+                display: none !important;
+            }
+            .parchment-card {
+                box-shadow: none !important;
+                border: 2px solid #c9972c !important;
+                background: #fdfaf1 !important;
+                margin: 0 !important;
+                max-width: 100% !important;
+                page-break-inside: avoid;
+            }
+            .parchment-inner-border {
+                border: 1px solid #c9972c !important;
+                box-shadow: none !important;
+            }
+            .ink-input {
+                border-bottom: 1px solid #b5831d !important;
+            }
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-gold-300 selection:text-night-950">
+
+    <!-- Canvas de cielo estrellado y nieve / polvo de estrellas -->
+    <canvas id="skyCanvas"></canvas>
+
+    <!-- Barra superior flotante con controles -->
+    <header class="relative z-20 w-full max-w-4xl mx-auto px-4 pt-6 pb-2 flex flex-wrap items-center justify-between gap-3 no-print">
+        <div class="flex items-center gap-2.5 text-gold-200/90">
+            <!-- Estrella de Oriente SVG -->
+            <svg class="w-7 h-7 text-gold-300 animate-float" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 1l2.6 7.4L22 11l-7.4 2.6L12 21l-2.6-7.4L2 11l7.4-2.6L12 1z"/>
+            </svg>
+            <span class="font-cinzel text-xs sm:text-sm tracking-[0.22em] uppercase">Correo Real de Oriente · 2027</span>
+        </div>
+
+        <div class="flex items-center gap-2">
+            <!-- Botón Nieve / Polvo de estrellas -->
+            <button id="toggleSnowBtn" type="button" class="flex items-center gap-2 px-3.5 py-2 rounded-full bg-night-800/80 hover:bg-night-800 border border-gold-400/40 text-gold-200 text-xs sm:text-sm font-medium backdrop-blur-md transition-all cursor-pointer shadow-lg">
+                <span id="snowIcon">✨</span>
+                <span id="snowLabel">Polvo de estrellas: Sí</span>
+            </button>
+
+            <!-- Botón Imprimir / PDF -->
+            <button onclick="window.print()" type="button" class="flex items-center gap-2 px-3.5 py-2 rounded-full bg-night-800/80 hover:bg-night-800 border border-gold-400/40 text-gold-200 text-xs sm:text-sm font-medium backdrop-blur-md transition-all cursor-pointer shadow-lg">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z"/>
+                </svg>
+                <span class="hidden sm:inline">Imprimir / PDF</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Contenedor principal -->
+    <main class="relative z-10 max-w-4xl mx-auto px-3 sm:px-6 pt-4 pb-16">
+        
+        <!-- Encabezado mágico -->
+        <div class="text-center mb-8 no-print">
+            <h1 class="font-cinzel text-3xl sm:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-gold-200 via-gold-400 to-gold-200 drop-shadow-[0_2px_12px_rgba(223,182,73,0.45)] tracking-wide">
+                Carta a los Reyes Magos
+            </h1>
+            <p class="mt-2.5 text-gold-200/80 text-sm sm:text-base font-medium max-w-xl mx-auto">
+                Escribe tus deseos con ilusión para la mágica noche del 5 de enero de 2027. Cuando termines, séllala para que un Paje Real la lleve hasta Oriente.
+            </p>
+        </div>
+
+        <!-- Pergamino principal -->
+        <article id="letterCard" class="parchment-card rounded-2xl p-2 sm:p-4 text-[#3d2817] transition-all duration-700">
+            <div class="parchment-inner-border rounded-xl p-5 sm:p-10 md:p-12">
+                
+                <!-- Ornamento superior -->
+                <div class="flex flex-col items-center justify-center mb-8">
+                    <div class="flex items-center gap-3 w-full max-w-xs justify-center text-gold-600/80 mb-2">
+                        <span class="h-[1px] flex-1 bg-gradient-to-r from-transparent to-gold-500"></span>
+                        <span class="text-lg">✦</span>
+                        <!-- Tres coronas minimalistas -->
+                        <svg class="w-8 h-8 text-gold-600" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/>
+                        </svg>
+                        <span class="text-lg">✦</span>
+                        <span class="h-[1px] flex-1 bg-gradient-to-l from-transparent to-gold-500"></span>
+                    </div>
+                    <p class="font-cinzel text-xs sm:text-sm tracking-[0.28em] uppercase text-gold-600 font-semibold">
+                        Sus Majestades de Oriente · 2026 / 2027
+                    </p>
+                </div>
+
+                <!-- Selector de destinatario -->
+                <section class="mb-8 text-center">
+                    <p class="font-serif italic text-sm sm:text-base text-[#5a3d24] mb-3 no-print">
+                        ¿A quién quieres dirigir tu carta este año?
+                    </p>
+                    <div class="flex flex-wrap justify-center gap-2 no-print" id="kingSelector">
+                        <button type="button" data-king="Queridos Reyes Magos Melchor, Gaspar y Baltasar" class="king-pill active px-3.5 py-2 rounded-full border border-gold-500/50 text-xs sm:text-sm font-semibold text-[#4a321d] bg-parchment-50/70 transition-all cursor-pointer">
+                            👑 A los tres Reyes Magos
+                        </button>
+                        <button type="button" data-king="Querido Rey Melchor" class="king-pill px-3.5 py-2 rounded-full border border-gold-500/50 text-xs sm:text-sm font-semibold text-[#4a321d] bg-parchment-50/70 transition-all cursor-pointer">
+                            ⭐ Melchor
+                        </button>
+                        <button type="button" data-king="Querido Rey Gaspar" class="king-pill px-3.5 py-2 rounded-full border border-gold-500/50 text-xs sm:text-sm font-semibold text-[#4a321d] bg-parchment-50/70 transition-all cursor-pointer">
+                            ✨ Gaspar
+                        </button>
+                        <button type="button" data-king="Querido Rey Baltasar" class="king-pill px-3.5 py-2 rounded-full border border-gold-500/50 text-xs sm:text-sm font-semibold text-[#4a321d] bg-parchment-50/70 transition-all cursor-pointer">
+                            🌟 Baltasar
+                        </button>
+                    </div>
+
+                    <!-- Saludo manuscrito dinámico -->
+                    <h2 id="salutationText" class="font-script text-4xl sm:text-5xl md:text-6xl text-wax-700 mt-6 leading-tight drop-shadow-sm">
+                        Queridos Reyes Magos Melchor, Gaspar y Baltasar,
+                    </h2>
+                </section>
+
+                <!-- Datos personales integrados en la carta -->
+                <section class="font-serif text-base sm:text-lg leading-loose text-[#3d2817] mb-8 space-y-4">
+                    <p class="text-right text-xs sm:text-sm font-cinzel tracking-wider text-gold-600 font-semibold">
+                        Sevilla, 23 de diciembre de 2026
+                    </p>
+                    <p class="flex flex-wrap items-baseline gap-x-2 gap-y-2">
+                        <span>Me llamo</span>
+                        <input id="senderName" type="text" value="Zeggio" placeholder="tu nombre aquí" class="ink-input font-script text-3xl sm:text-4xl text-night-800 px-2 w-48 sm:w-64 text-center leading-none" />
+                        <span>, tengo</span>
+                        <input id="senderAge" type="number" min="0" max="120" value="21" placeholder="edad" class="ink-input font-semibold text-night-800 px-2 w-16 sm:w-20 text-center" />
+                        <span>años y este año os escribo desde</span>
+                        <input id="senderCity" type="text" placeholder="Sevilla" value="Sevilla" class="ink-input font-semibold text-night-800 px-2 w-36 sm:w-44 text-center" />
+                        <span>con mucha ilusión.</span>
+                    </p>
+                </section>
+
+                <!-- Sección: Cómo me he portado -->
+                <section class="mb-9 bg-parchment-50/60 border border-gold-400/40 rounded-xl p-4 sm:p-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                        <h3 class="font-cinzel text-sm sm:text-base font-bold text-night-800 uppercase tracking-wider flex items-center gap-2">
+                            <span class="text-gold-600">✦</span> ¿Cómo me he portado este año 2026?
+                        </h3>
+                        <span id="behaviorBadge" class="text-xs font-semibold px-3 py-1 rounded-full bg-wax-600/10 text-wax-700 border border-wax-600/20 w-fit">
+                            ¡Muy bien! 🌟
+                        </span>
+                    </div>
+
+                    <!-- Selector divertido de nivel de comportamiento -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-4 no-print" id="behaviorSelector">
+                        <button type="button" data-level="¡Muy bien! 🌟" class="behavior-btn active px-3 py-2.5 rounded-lg border border-gold-400/60 text-xs sm:text-sm font-semibold text-[#4a321d] bg-white/70 transition-all cursor-pointer">
+                            😇 ¡Muy bien!
+                        </button>
+                        <button type="button" data-level="Bastante bien ✨" class="behavior-btn px-3 py-2.5 rounded-lg border border-gold-400/60 text-xs sm:text-sm font-semibold text-[#4a321d] bg-white/70 transition-all cursor-pointer">
+                            😊 Bastante bien
+                        </button>
+                        <button type="button" data-level="Regular, pero con propósito de enmienda 💛" class="behavior-btn px-3 py-2.5 rounded-lg border border-gold-400/60 text-xs sm:text-sm font-semibold text-[#4a321d] bg-white/70 transition-all cursor-pointer">
+                            😉 Regular (pero prometo mejorar)
+                        </button>
+                    </div>
+
+                    <textarea id="behaviorNote" rows="5" placeholder="Cuéntales algo bonito que hayas hecho este año, algo que hayas aprendido o una promesa para el 2027..." class="ink-input w-full font-serif italic text-sm sm:text-base leading-relaxed resize-none py-1.5 px-1">Este año 2026 ha estado lleno de aprendizajes, momentos que se quedarán guardados para siempre y retos que me han ayudado a crecer y a valorar todavía más a la gente que tengo cerca. A mis 21 años sigo conservando intacta la ilusión de la noche más mágica del año. Aunque he intentado dar lo mejor de mí cada día, sé que siempre hay cosas por mejorar, pero sobre todo le pido al nuevo año salud, buenos momentos con los míos, calma para disfrutar del camino y muchas ganas de seguir cumpliendo sueños. Si os parece bien, aquí os dejo algunos deseos que me harían especial ilusión encontrar bajo el árbol:</textarea>
+                </section>
+
+                <!-- Lista interactiva de regalos -->
+                <section class="mb-9">
+                    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-4">
+                        <div>
+                            <h3 class="font-cinzel text-base sm:text-lg font-bold text-night-800 uppercase tracking-wider flex items-center gap-2">
+                                <span class="text-gold-600">🎁</span> Mi lista de deseos y regalos
+                            </h3>
+                            <p class="text-xs sm:text-sm text-[#6b4d31] font-serif italic">
+                                Si no podéis traerlos todos, con cualquiera de ellos me haréis inmensamente feliz.
+                            </p>
+                        </div>
+                        <span id="giftCounter" class="text-xs font-semibold text-gold-600 bg-gold-200/30 border border-gold-400/40 px-3 py-1 rounded-full w-fit">
+                            3 deseos en la lista
+                        </span>
+                    </div>
+
+                    <!-- Formulario para añadir nuevo regalo -->
+                    <div class="no-print bg-white/60 border border-gold-400/50 rounded-xl p-3.5 sm:p-4 mb-5 shadow-inner">
+                        <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+                            <div class="md:col-span-5">
+                                <label class="block text-[11px] font-bold uppercase tracking-wider text-[#6b4d31] mb-1">¿Qué regalo deseas?</label>
+                                <input id="giftNameInput" type="text" placeholder="Ej. Un telescopio para ver las estrellas..." class="w-full px-3 py-2 rounded-lg bg-parchment-50 border border-gold-400/60 text-sm text-[#3d2817] focus:outline-none focus:ring-2 focus:ring-gold-400/50" />
+                            </div>
+                            <div class="md:col-span-3">
+                                <label class="block text-[11px] font-bold uppercase tracking-wider text-[#6b4d31] mb-1">Categoría</label>
+                                <select id="giftCategoryInput" class="w-full px-3 py-2 rounded-lg bg-parchment-50 border border-gold-400/60 text-sm text-[#3d2817] focus:outline-none focus:ring-2 focus:ring-gold-400/50 cursor-pointer">
+                                    <option value="Juguete">🧸 Juguete</option>
+                                    <option value="Libro">📚 Libro</option>
+                                    <option value="Tecnología">✨ Tecnología</option>
+                                    <option value="Ropa">🧣 Ropa</option>
+                                    <option value="Experiencia">🎟️ Experiencia</option>
+                                    <option value="Deseo especial">💫 Deseo especial</option>
+                                </select>
+                            </div>
+                            <div class="md:col-span-4">
+                                <label class="block text-[11px] font-bold uppercase tracking-wider text-[#6b4d31] mb-1">Nota o enlace (opcional)</label>
+                                <input id="giftNoteInput" type="text" placeholder="Color, talla, edición o enlace..." class="w-full px-3 py-2 rounded-lg bg-parchment-50 border border-gold-400/60 text-sm text-[#3d2817] focus:outline-none focus:ring-2 focus:ring-gold-400/50" />
+                            </div>
+                        </div>
+                        <div class="mt-3 flex justify-end">
+                            <button id="addGiftBtn" type="button" class="btn-gold px-5 py-2 rounded-full text-xs sm:text-sm font-bold tracking-wide flex items-center gap-2 cursor-pointer">
+                                <span>✨</span> Añadir a mi carta
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Contenedor de la lista de regalos -->
+                    <ul id="giftList" class="space-y-3">
+                        <!-- Los regalos se renderizan dinámicamente con JavaScript -->
+                    </ul>
+                </section>
+
+                <!-- Deseo especial para los demás -->
+                <section class="mb-10 bg-gradient-to-br from-parchment-50/90 to-gold-200/25 border border-gold-400/50 rounded-xl p-4 sm:p-6">
+                    <h3 class="font-cinzel text-sm sm:text-base font-bold text-night-800 uppercase tracking-wider mb-2 flex items-center gap-2">
+                        <span class="text-wax-600">♥</span> Un deseo especial para los demás
+                    </h3>
+                    <p class="text-xs sm:text-sm text-[#6b4d31] font-serif italic mb-3">
+                        Porque la verdadera magia de la Navidad es compartir:
+                    </p>
+                    <textarea id="wishForOthers" rows="2" placeholder="Escribe un deseo de salud, paz o alegría para tu familia, tus amigos y el mundo..." class="ink-input w-full font-serif text-sm sm:text-base resize-none py-1.5 px-1">Os pido mucha salud, abrazos largos y momentos felices para toda mi familia y mis amigos, y que en ningún hogar falte ilusión ni calor esta Navidad.</textarea>
+                </section>
+
+                <!-- Despedida y firma con sello de lacre -->
+                <section class="flex flex-col md:flex-row items-center md:items-end justify-between gap-8 pt-4 border-t border-gold-400/35">
+                    <div class="text-center md:text-left">
+                        <p class="font-serif italic text-base sm:text-lg text-[#4a321d]">
+                            Os dejaré un poquito de agua para los camellos y unos dulces junto al árbol.
+                        </p>
+                        <p class="font-serif text-sm text-[#6b4d31] mt-1">
+                            Con todo mi cariño,
+                        </p>
+                        <p id="signatureDisplay" class="font-script text-4xl sm:text-5xl text-night-800 mt-1 leading-none">
+                            Zeggio
+                        </p>
+                        <p class="text-xs font-cinzel tracking-widest uppercase text-gold-600 mt-2">
+                            23 de diciembre de 2026 · <span id="cityDisplay">Sevilla</span>
+                        </p>
+                    </div>
+
+                    <!-- Sello de lacre decorativo -->
+                    <div class="flex flex-col items-center gap-2">
+                        <button id="sealDecorBtn" type="button" title="Sello Real de Oriente" class="wax-seal w-24 h-24 rounded-full flex flex-col items-center justify-center text-gold-200 cursor-pointer">
+                            <svg class="w-8 h-8 mb-0.5 text-gold-200" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/>
+                            </svg>
+                            <span class="font-cinzel text-[9px] tracking-[0.2em] font-bold">2027</span>
+                        </button>
+                        <span class="text-[11px] font-cinzel uppercase tracking-wider text-gold-600/90">Sello Real</span>
+                    </div>
+                </section>
+
+            </div>
+        </article>
+
+        <!-- Botón principal de envío mágico -->
+        <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4 no-print">
+            <button id="sendLetterBtn" type="button" class="btn-gold px-8 py-4 rounded-full font-cinzel text-sm sm:text-base font-bold uppercase tracking-[0.16em] flex items-center gap-3 cursor-pointer w-full sm:w-auto justify-center">
+                <span>✉️</span>
+                <span>Sellar y Enviar Carta a Oriente</span>
+                <span>✨</span>
+            </button>
+        </div>
+
+    </main>
+
+    <!-- Modal / Overlay de Confirmación Mágica -->
+    <div id="magicModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-night-950/85 backdrop-blur-md no-print">
+        <div class="relative max-w-md w-full parchment-card rounded-2xl p-2 text-center text-[#3d2817] transform transition-all">
+            <div class="parchment-inner-border rounded-xl p-6 sm:p-8">
+                
+                <!-- Sello animado -->
+                <div class="flex justify-center mb-5">
+                    <div class="wax-seal w-24 h-24 rounded-full flex flex-col items-center justify-center text-gold-200 animate-stamp">
+                        <svg class="w-9 h-9 text-gold-200" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/>
+                        </svg>
+                        <span class="font-cinzel text-[10px] tracking-[0.2em] font-bold">SELLADA</span>
+                    </div>
+                </div>
+
+                <h3 class="font-script text-4xl sm:text-5xl text-wax-700 mb-2">
+                    ¡Tu carta, <span id="modalSenderName">Zeggio</span>, ya va camino de Oriente!
+                </h3>
+                <p class="font-serif text-sm sm:text-base text-[#4a321d] leading-relaxed mb-4">
+                    Un <strong>Paje Real</strong> ha recogido tu carta bajo la estrella de Oriente y ya cabalga hacia el encuentro de <span id="modalKings" class="font-semibold text-night-800">Melchor, Gaspar y Baltasar</span>.
+                </p>
+                <div class="bg-gold-200/30 border border-gold-400/50 rounded-lg p-3 mb-6 text-xs sm:text-sm text-[#5a3d24] font-serif italic">
+                    Recuerda irte a dormir temprano la noche del 5 de enero de 2027 y dejar tus zapatos bien limpios. ✨
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-2.5 justify-center">
+                    <button id="closeModalBtn" type="button" class="btn-gold px-6 py-2.5 rounded-full text-xs sm:text-sm font-bold cursor-pointer">
+                        Seguir viendo mi carta
+                    </button>
+                    <button onclick="window.print()" type="button" class="px-5 py-2.5 rounded-full border border-gold-500/60 bg-white/70 hover:bg-white text-xs sm:text-sm font-semibold text-night-800 cursor-pointer transition-all">
+                        Imprimir recuerdo
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* =========================================================
+           1. ESTADO INICIAL DE REGALOS (Personalizado para Zeggio, 21 años)
+           ========================================================= */
+        let gifts = [
+            {
+                id: 1,
+                name: 'Unos auriculares inalámbricos con buena cancelación de ruido para escuchar música y desconectar.',
+                category: 'Tecnología',
+                note: 'Ideales para el día a día y viajes',
+                priority: true
+            },
+            {
+                id: 2,
+                name: 'Un viaje de fin de semana con amigos o una escapada especial para crear nuevos recuerdos.',
+                category: 'Experiencia',
+                note: '¡Lo que mejor se guarda es lo que se vive!',
+                priority: true
+            },
+            {
+                id: 3,
+                name: 'Un reloj clásico o smartwatch elegante para el día a día.',
+                category: 'Tecnología',
+                note: 'Estilo atemporal en tonos oscuros o plateado',
+                priority: false
+            },
+            {
+                id: 4,
+                name: 'Un perfume fresco y amaderado que se convierta en mi nuevo favorito.',
+                category: 'Deseo especial',
+                note: 'Con un toque elegante y duradero',
+                priority: false
+            },
+            {
+                id: 5,
+                name: 'Una sudadera o chaqueta cómoda de buena calidad para el invierno.',
+                category: 'Ropa',
+                note: 'Para las tardes frías en Sevilla',
+                priority: false
+            },
+            {
+                id: 6,
+                name: 'Un buen libro de desarrollo personal o una novela que me enganche de principio a fin.',
+                category: 'Libro',
+                note: 'Para desconectar y aprender cosas nuevas',
+                priority: false
+            },
+            {
+                id: 7,
+                name: 'Y el mejor regalo de todos: salud, tranquilidad y muchos momentos felices junto a mi familia y amigos.',
+                category: 'Deseo especial',
+                note: 'Imprescindible este 2027',
+                priority: true
+            }
+        ];
+
+        const categoryIcons = {
+            'Juguete': '🧸',
+            'Libro': '📚',
+            'Tecnología': '✨',
+            'Ropa': '🧣',
+            'Experiencia': '🎟️',
+            'Deseo especial': '💫'
+        };
+
+        /* =========================================================
+           2. REFERENCIAS AL DOM
+           ========================================================= */
+        const giftListEl = document.getElementById('giftList');
+        const giftCounterEl = document.getElementById('giftCounter');
+        const giftNameInput = document.getElementById('giftNameInput');
+        const giftCategoryInput = document.getElementById('giftCategoryInput');
+        const giftNoteInput = document.getElementById('giftNoteInput');
+        const addGiftBtn = document.getElementById('addGiftBtn');
+
+        const senderNameInput = document.getElementById('senderName');
+        const senderCityInput = document.getElementById('senderCity');
+        const signatureDisplay = document.getElementById('signatureDisplay');
+        const cityDisplay = document.getElementById('cityDisplay');
+        const salutationText = document.getElementById('salutationText');
+        const behaviorBadge = document.getElementById('behaviorBadge');
+
+        const sendLetterBtn = document.getElementById('sendLetterBtn');
+        const sealDecorBtn = document.getElementById('sealDecorBtn');
+        const letterCard = document.getElementById('letterCard');
+        const magicModal = document.getElementById('magicModal');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+        const modalKings = document.getElementById('modalKings');
+        const modalSenderName = document.getElementById('modalSenderName');
+
+        /* =========================================================
+           3. RENDERIZADO DE LA LISTA DE REGALOS
+           ========================================================= */
+        function renderGifts() {
+            giftListEl.innerHTML = '';
+
+            if (gifts.length === 0) {
+                giftListEl.innerHTML = `
+                    <li class="text-center py-6 px-4 rounded-xl border border-dashed border-gold-400/60 text-[#7c5c3e] font-serif italic text-sm">
+                        Aún no has añadido ningún deseo. ¡Usa el cuadro de arriba para pedir tu primer regalo! ✨
+                    </li>
+                `;
+            } else {
+                gifts.forEach((gift, index) => {
+                    const icon = categoryIcons[gift.category] || '🎁';
+                    const li = document.createElement('li');
+                    li.className = `group flex items-start justify-between gap-3 ${gift.priority ? 'bg-gold-200/25 border-gold-500/80 ring-1 ring-gold-400/30' : 'bg-white/75 border-gold-400/45'} hover:bg-white border rounded-xl p-3.5 sm:p-4 transition-all shadow-sm`;
+                    li.innerHTML = `
+                        <div class="flex items-start gap-3">
+                            <span class="flex-shrink-0 w-9 h-9 rounded-full bg-gold-200/40 border border-gold-400/50 flex items-center justify-center text-lg">
+                                ${icon}
+                            </span>
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span class="font-cinzel text-[11px] font-bold text-gold-600">#${index + 1}</span>
+                                    <span class="font-serif font-semibold text-[#3d2817] text-sm sm:text-base">${escapeHtml(gift.name)}</span>
+                                    <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-night-800/5 text-night-800 border border-night-800/10">
+                                        ${escapeHtml(gift.category)}
+                                    </span>
+                                    ${gift.priority ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-wax-600 text-parchment-50 shadow-sm">★ Prioridad</span>` : ''}
+                                </div>
+                                ${gift.note ? `<p class="text-xs sm:text-sm text-[#6b4d31] font-serif italic mt-0.5">${escapeHtml(gift.note)}</p>` : ''}
+                            </div>
+                        </div>
+                        <div class="no-print flex items-center gap-1 flex-shrink-0">
+                            <button type="button" onclick="togglePriority(${gift.id})" title="${gift.priority ? 'Quitar prioridad' : 'Marcar como prioridad'}" class="p-1.5 rounded-lg transition-colors cursor-pointer ${gift.priority ? 'text-gold-600 bg-gold-200/40' : 'text-[#9c7a56] hover:text-gold-600 hover:bg-gold-200/30'}">
+                                ${gift.priority ? '★' : '☆'}
+                            </button>
+                            <button type="button" onclick="removeGift(${gift.id})" title="Quitar de la lista" class="p-1.5 rounded-lg text-[#9c7a56] hover:text-wax-600 hover:bg-wax-600/10 transition-colors cursor-pointer">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                                </svg>
+                            </button>
+                        </div>
+                    `;
+                    giftListEl.appendChild(li);
+                });
+            }
+
+            const count = gifts.length;
+            giftCounterEl.textContent = count === 1 ? '1 deseo en la lista' : `${count} deseos en la lista`;
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function addGift() {
+            const name = giftNameInput.value.trim();
+            if (!name) {
+                giftNameInput.focus();
+                giftNameInput.classList.add('ring-2', 'ring-wax-600');
+                setTimeout(() => giftNameInput.classList.remove('ring-2', 'ring-wax-600'), 900);
+                return;
+            }
+
+            const newGift = {
+                id: Date.now(),
+                name,
+                category: giftCategoryInput.value,
+                note: giftNoteInput.value.trim(),
+                priority: false
+            };
+
+            gifts.push(newGift);
+            giftNameInput.value = '';
+            giftNoteInput.value = '';
+            renderGifts();
+            giftNameInput.focus();
+            burstStardust(window.innerWidth / 2, window.innerHeight * 0.55, 22);
+        }
+
+        window.togglePriority = function(id) {
+            const gift = gifts.find(g => g.id === id);
+            if (gift) {
+                gift.priority = !gift.priority;
+                renderGifts();
+            }
+        };
+
+        window.removeGift = function(id) {
+            gifts = gifts.filter(g => g.id !== id);
+            renderGifts();
+        };
+
+        addGiftBtn.addEventListener('click', addGift);
+        giftNameInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                addGift();
+            }
+        });
+
+        /* =========================================================
+           4. SINCRONIZACIÓN DE CAMPOS (Nombre, Ciudad, Reyes, Comportamiento)
+           ========================================================= */
+        senderNameInput.addEventListener('input', () => {
+            const val = senderNameInput.value.trim();
+            signatureDisplay.textContent = val || 'Zeggio';
+            modalSenderName.textContent = val || 'Zeggio';
+        });
+
+        senderCityInput.addEventListener('input', () => {
+            const val = senderCityInput.value.trim();
+            cityDisplay.textContent = val || 'Sevilla';
+        });
+
+        // Selector de Reyes
+        document.querySelectorAll('.king-pill').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.king-pill').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const kingGreeting = btn.dataset.king;
+                salutationText.textContent = `${kingGreeting},`;
+
+                // Texto para el modal
+                if (kingGreeting.includes('Melchor, Gaspar')) {
+                    modalKings.textContent = 'Melchor, Gaspar y Baltasar';
+                } else {
+                    modalKings.textContent = kingGreeting.replace('Querido ', '');
+                }
+            });
+        });
+
+        // Selector de comportamiento
+        document.querySelectorAll('.behavior-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.behavior-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                behaviorBadge.textContent = btn.dataset.level;
+            });
+        });
+
+        /* =========================================================
+           5. ENVÍO MÁGICO Y ANIMACIÓN DEL MODAL
+           ========================================================= */
+        function triggerSendLetter() {
+            letterCard.classList.add('sending-glow');
+            burstStardust(window.innerWidth / 2, window.innerHeight / 2, 75);
+
+            setTimeout(() => {
+                letterCard.classList.remove('sending-glow');
+                magicModal.classList.remove('hidden');
+                magicModal.classList.add('flex');
+                burstStardust(window.innerWidth / 2, window.innerHeight * 0.4, 55);
+            }, 650);
+        }
+
+        sendLetterBtn.addEventListener('click', triggerSendLetter);
+        sealDecorBtn.addEventListener('click', triggerSendLetter);
+
+        closeModalBtn.addEventListener('click', () => {
+            magicModal.classList.add('hidden');
+            magicModal.classList.remove('flex');
+        });
+
+        magicModal.addEventListener('click', (e) => {
+            if (e.target === magicModal) {
+                magicModal.classList.add('hidden');
+                magicModal.classList.remove('flex');
+            }
+        });
+
+        /* =========================================================
+           6. CANVAS: CIELO ESTRELLADO + NIEVE / POLVO DE ESTRELLAS
+           ========================================================= */
+        const canvas = document.getElementById('skyCanvas');
+        const ctx = canvas.getContext('2d');
+        const toggleSnowBtn = document.getElementById('toggleSnowBtn');
+        const snowLabel = document.getElementById('snowLabel');
+        const snowIcon = document.getElementById('snowIcon');
+
+        let snowEnabled = true;
+        let width = window.innerWidth;
+        let height = window.innerHeight;
+        let stars = [];
+        let snowflakes = [];
+        let bursts = [];
+
+        function resizeCanvas() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+            createStars();
+            createSnowflakes();
+        }
+
+        function createStars() {
+            stars = [];
+            const count = Math.min(130, Math.floor((width * height) / 10000));
+            for (let i = 0; i < count; i++) {
+                stars.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    radius: Math.random() * 1.6 + 0.4,
+                    alpha: Math.random(),
+                    speed: Math.random() * 0.015 + 0.005,
+                    gold: Math.random() > 0.65
+                });
+            }
+        }
+
+        function createSnowflakes() {
+            snowflakes = [];
+            const count = Math.min(55, Math.floor(width / 22));
+            for (let i = 0; i < count; i++) {
+                snowflakes.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    radius: Math.random() * 2.4 + 0.8,
+                    speedY: Math.random() * 0.7 + 0.25,
+                    speedX: (Math.random() - 0.5) * 0.4,
+                    alpha: Math.random() * 0.55 + 0.25,
+                    isGold: Math.random() > 0.55
+                });
+            }
+        }
+
+        function burstStardust(x, y, amount = 35) {
+            for (let i = 0; i < amount; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const speed = Math.random() * 4.2 + 1.2;
+                bursts.push({
+                    x,
+                    y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed - 0.8,
+                    radius: Math.random() * 2.8 + 1,
+                    life: 1,
+                    decay: Math.random() * 0.018 + 0.012
+                });
+            }
+        }
+
+        function animateSky() {
+            ctx.clearRect(0, 0, width, height);
+
+            // Estrellas titilando
+            for (const s of stars) {
+                s.alpha += s.speed;
+                if (s.alpha >= 1 || s.alpha <= 0.15) s.speed = -s.speed;
+                ctx.beginPath();
+                ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
+                ctx.fillStyle = s.gold
+                    ? `rgba(245, 225, 164, ${s.alpha})`
+                    : `rgba(255, 255, 255, ${s.alpha})`;
+                ctx.fill();
+            }
+
+            // Nieve / polvo de estrellas cayendo suavemente
+            if (snowEnabled) {
+                for (const f of snowflakes) {
+                    f.y += f.speedY;
+                    f.x += f.speedX;
+                    if (f.y > height + 5) {
+                        f.y = -5;
+                        f.x = Math.random() * width;
+                    }
+                    if (f.x > width + 5) f.x = -5;
+                    if (f.x < -5) f.x = width + 5;
+
+                    ctx.beginPath();
+                    ctx.arc(f.x, f.y, f.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = f.isGold
+                        ? `rgba(235, 208, 126, ${f.alpha})`
+                        : `rgba(255, 255, 255, ${f.alpha})`;
+                    ctx.fill();
+                }
+            }
+
+            // Destellos dorados al añadir regalo o enviar
+            for (let i = bursts.length - 1; i >= 0; i--) {
+                const p = bursts[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.04;
+                p.life -= p.decay;
+                if (p.life <= 0) {
+                    bursts.splice(i, 1);
+                    continue;
+                }
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(245, 214, 120, ${p.life})`;
+                ctx.fill();
+            }
+
+            requestAnimationFrame(animateSky);
+        }
+
+        toggleSnowBtn.addEventListener('click', () => {
+            snowEnabled = !snowEnabled;
+            snowLabel.textContent = snowEnabled ? 'Polvo de estrellas: Sí' : 'Polvo de estrellas: No';
+            snowIcon.textContent = snowEnabled ? '✨' : '🌙';
+        });
+
+        window.addEventListener('resize', resizeCanvas);
+
+        window.onload = function() {
+            resizeCanvas();
+            renderGifts();
+            animateSky();
+        };
+    </script>
+</body>
+</html>
